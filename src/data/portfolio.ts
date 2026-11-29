@@ -5,8 +5,8 @@ export const SITE_CONTENT = {
   lastUpdated: { display: "noviembre de 2026", isoDate: "2026-11-13" },
   email: "jesusmugo91@gmail.com",
   linkedin: "https://linkedin.com/in/jesus-data-engineer",
-  github: "https://github.com/Quejicus",
-  repository: "https://github.com/Quejicus/portfolio.dev",
+  github: "https://github.com/BuildwithChus",
+  repository: "https://github.com/BuildwithChus/portfolio.dev",
   resume: { href: "/CV_Data_Engineer_2026.pdf", fileName: "Jesus_Munoz_Gonzalez_Data_Engineer_CV_2026.pdf" },
   navItems: [
     { label: "Proyectos", section: "work" }, { label: "Servicios", section: "services" },

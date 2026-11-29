@@ -1,6 +1,6 @@
 # Jesús Muñoz González · Aplicaciones Web con IA, Automatización y Datos
 
-[Live portfolio](https://jesus-dataengineer-portfolio.netlify.app/) · [LinkedIn](https://linkedin.com/in/jesus-data-engineer) · [Email](mailto:jesusmugo91@gmail.com)
+[Live portfolio](https://jesus-dataengineer-portfolio.netlify.app/) · [GitHub](https://github.com/BuildwithChus) · [LinkedIn](https://linkedin.com/in/jesus-data-engineer) · [Email](mailto:jesusmugo91@gmail.com)
 
 ![Current portfolio homepage](./public/projects/portfolio_current_screenshot.webp)
 
@@ -47,7 +47,7 @@ On mobile, JavaScript enhances the visible navigation with a disclosure button. 
 
 ## Deployment
 
-Netlify serves `dist` using `npm run build` and Node 24, configured in `netlify.toml`. GitHub Actions checks pull requests and pushes to main. This work does not change hosting providers.
+Netlify publishes the `main` branch of [BuildwithChus/portfolio.dev](https://github.com/BuildwithChus/portfolio.dev). It builds with Node 24 and `npm run build`, then serves `dist` as configured in `netlify.toml`. GitHub Actions checks pull requests and pushes to `main`.
 
 Missing `/en/*` paths use the generated `/en/404/index.html` with HTTP 404 and English recovery links. The fallback is unforced: existing English files take precedence. Spanish errors keep the root `404.html`; both error pages are `noindex` and work without JavaScript.
 
