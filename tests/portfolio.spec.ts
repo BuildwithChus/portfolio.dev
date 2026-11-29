@@ -75,8 +75,16 @@ for (const route of routes) {
     for (const [language, expectedRoute] of [["es", spanishRoute], ["en", `/en${spanishRoute}`], ["x-default", spanishRoute]]) {
       await expect(page.locator(`link[rel="alternate"][hreflang="${language}"]`)).toHaveAttribute("href", `https://jesus-dataengineer-portfolio.netlify.app${expectedRoute}`);
     }
-    for (const script of await page.locator('script[type="application/ld+json"]').allTextContents()) {
-      const schema = JSON.parse(script);
+    const githubProfile = "https://github.com/BuildwithChus";
+    if (spanishRoute === "/") {
+      await expect(page.getByRole("link", { name: /^GitHub/ })).toHaveAttribute("href", githubProfile);
+    }
+    const sourceLink = page.getByRole("contentinfo").getByRole("link", { name: /código fuente|source/i });
+    await expect(sourceLink).toHaveAttribute("href", `${githubProfile}/portfolio.dev`);
+    const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const schemas = scripts.map(script => JSON.parse(script));
+    expect(schemas.find(schema => schema["@type"] === "Person")?.sameAs).toContain(githubProfile);
+    for (const schema of schemas) {
       if (schema.inLanguage) expect(schema.inLanguage).toBe(english ? "en" : "es");
     }
     for (const link of await page.locator(".work-copy a, .case-next a, .back-link, .case-note .text-link").all()) {
